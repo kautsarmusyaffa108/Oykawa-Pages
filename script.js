@@ -108,6 +108,13 @@ function socialUrl(label, v) {
   return "https://" + v;
 }
 
+function photoUrl(v) {
+  const m = v.match(/\/d\/([\w-]+)/) || v.match(/[?&]id=([\w-]+)/);
+  return v.includes("drive.google.com") && m
+    ? "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w800"
+    : v;
+}
+
 function render(d) {
   const p = d.profil || {};
   const name = p.Nama || "Nama Kamu";
@@ -117,6 +124,16 @@ function render(d) {
   $("role").textContent = p.Fokus || "";
   $("summary").textContent = p.Ringkasan || "";
   $("avatar").textContent = initials(name);
+  if (/^https?:\/\//.test(p.Foto || "")) {
+    const img = el("img");
+    img.alt = "Foto " + name;
+    img.onload = () => {
+      $("avatar").textContent = "";
+      $("avatar").append(img);
+      $("avatar").classList.add("has-photo");
+    };
+    img.src = photoUrl(p.Foto);
+  }
 
   [["Domisili", p.Domisili], ["Bahasa", p.Bahasa]].forEach(([k, v]) => {
     if (!v) return;
