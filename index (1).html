@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>CV Pribadi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<div class="wrap">
+  <nav class="glass" aria-label="Menu utama">
+    <b id="navName"></b>
+    <ul>
+      <li><a href="#riwayat">Riwayat</a></li>
+      <li><a href="#karya">Proyek</a></li>
+      <li><a href="#tentang">Profil</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1><span class="grad" id="name"></span><br><span id="role"></span></h1>
+      <p id="summary"></p>
+      <div class="btns">
+        <a class="btn main" href="#riwayat">Lihat riwayat</a>
+        <a class="btn ghost" href="#kontak">Hubungi aku</a>
+      </div>
+    </div>
+    <aside class="glass id-card" aria-label="Kartu profil">
+      <div class="avatar" id="avatar" aria-hidden="true"></div>
+      <dl id="facts"></dl>
+    </aside>
+  </header>
+
+  <section id="riwayat">
+    <h2>Riwayat</h2>
+    <p class="lead">Pendidikan dan pengalaman, diurutkan dari yang terbaru.</p>
+    <h3 class="tlh">Pendidikan</h3>
+    <div class="tl" id="edu"></div>
+    <h3 class="tlh">Organisasi dan kegiatan</h3>
+    <div class="tl" id="org"></div>
+  </section>
+
+  <section id="karya">
+    <h2>Proyek</h2>
+    <p class="lead">Proyek dan pencapaian yang mendukung riwayat di atas.</p>
+    <div class="grid" id="projects"></div>
+  </section>
+
+  <section id="tentang">
+    <h2>Profil</h2>
+    <p class="lead">Ringkasan diri dan hal-hal yang bisa diandalkan dariku.</p>
+    <div class="about" id="aboutGrid">
+      <div class="glass" id="aboutCard"><h3>Profil singkat</h3><p id="about"></p></div>
+      <div class="glass"><h3>Keahlian dan minat</h3><div class="skills" id="skills"></div></div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="glass contact">
+      <h2>Mari terhubung.</h2>
+      <p>Untuk berkenalan, berkolaborasi, atau kesempatan belajar bersama, kirim saja pesan.</p>
+      <a class="btn main" id="mail" href="#kontak">Kirim email</a>
+      <div class="links" id="links"></div>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
