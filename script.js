@@ -108,15 +108,38 @@ function socialUrl(label, v) {
   return "https://" + v;
 }
 
-function photoUrl(v) {
+function photoCandidates(v) {
   const m = v.match(/\/d\/([\w-]+)/) || v.match(/[?&]id=([\w-]+)/);
-  return v.includes("drive.google.com") && m
-    ? "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w800"
-    : v;
+  if (!v.includes("drive.google.com") || !m) return [v];
+  const id = m[1];
+  return [
+    "https://drive.google.com/thumbnail?id=" + id + "&sz=w800",
+    "https://lh3.googleusercontent.com/d/" + id + "=w800",
+    "https://drive.google.com/uc?export=view&id=" + id
+  ];
+}
+
+function loadPhoto(urls, name) {
+  const img = el("img");
+  img.alt = "Foto " + name;
+  img.referrerPolicy = "no-referrer";
+  let i = 0;
+  img.onload = () => {
+    $("avatar").textContent = "";
+    $("avatar").append(img);
+    $("avatar").classList.add("has-photo");
+  };
+  img.onerror = () => {
+    i++;
+    if (i < urls.length) { img.src = urls[i]; return; }
+    console.warn("Foto gagal dimuat. Cek akses Drive (Anyone with the link) dan pastikan file berupa gambar. Link yang dicoba:", urls);
+  };
+  img.src = urls[0];
 }
 
 function render(d) {
-  const p = d.profil || {};
+  const p = {};
+  Object.entries(d.profil || {}).forEach(([k, v]) => { p[k.trim()] = String(v).trim(); });
   const name = p.Nama || "Nama Kamu";
   document.title = name + " | CV Pribadi";
   $("navName").textContent = name;
@@ -124,15 +147,9 @@ function render(d) {
   $("role").textContent = p.Fokus || "";
   $("summary").textContent = p.Ringkasan || "";
   $("avatar").textContent = initials(name);
-  if (/^https?:\/\//.test(p.Foto || "")) {
-    const img = el("img");
-    img.alt = "Foto " + name;
-    img.onload = () => {
-      $("avatar").textContent = "";
-      $("avatar").append(img);
-      $("avatar").classList.add("has-photo");
-    };
-    img.src = photoUrl(p.Foto);
+  if (p.Foto) {
+    if (/^https?:\/\//.test(p.Foto)) loadPhoto(photoCandidates(p.Foto), name);
+    else console.warn("Isi baris Foto belum berupa link (harus diawali http/https):", p.Foto);
   }
 
   [["Domisili", p.Domisili], ["Bahasa", p.Bahasa]].forEach(([k, v]) => {
