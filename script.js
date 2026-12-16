@@ -1,6 +1,6 @@
 /* Tempel URL Web App dari Google Apps Script di sini (lihat Code.gs).
    Kosongkan untuk memakai data contoh di bawah. */
-const API_URL = "";
+const API_URL = "https://script.google.com/macros/s/AKfycbzEnKukWZwYWjwhWNefmyqMaz_YJ07oW19DSMOw9GUygP97b7x7O6wetW3NfYVvE3U5/exec";
 
 const FALLBACK = {
   "profil": {
